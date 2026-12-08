@@ -25,4 +25,5 @@ test('Frames Test', async ({ page }) => {
     await framePage.enterTextInChildFrame3('Welcome to Child Frame 3');
     expect(await framePage.getChildFrame3Text())
         .toBe('Welcome to Child Frame 3');
+
 });

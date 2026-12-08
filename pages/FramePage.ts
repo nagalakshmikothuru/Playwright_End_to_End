@@ -1,17 +1,14 @@
 import { Page, FrameLocator } from '@playwright/test';
-import { frames_URL, firstFrame_URL } from '../config/env';
+import { frames_URL } from '../config/env';
 
 export class FramePage {
 
     constructor(private page: Page) {}
 
     // Frame Locators
-    frame1 = () => this.page.frame({ url: /frame_1/ });
-
+    frame1: FrameLocator = this.page.frameLocator('frame[src="frame_1.html"]');
     frame2: FrameLocator = this.page.frameLocator('frame[src="frame_2.html"]');
-
     frame3: FrameLocator = this.page.frameLocator('frame[src="frame_3.html"]');
-
     childFrame3: FrameLocator = this.frame3.frameLocator('iframe');
 
     async navigate() {
@@ -23,10 +20,7 @@ export class FramePage {
     }
 
     async enterTextInFrame1(text: string) {
-        const frame = this.frame1();
-        if (frame) {
-            await frame.locator("input[name='mytext1']").fill(text);
-        }
+        await this.frame1.locator("input[name='mytext1']").fill(text);
     }
 
     async enterTextInFrame2(text: string) {
@@ -44,8 +38,9 @@ export class FramePage {
     }
 
     async getFrame1Text(): Promise<string> {
-        const frame = this.frame1();
-        return await frame!.locator("input[name='mytext1']").inputValue();
+        return await this.frame1
+            .locator("input[name='mytext1']")
+            .inputValue();
     }
 
     async getFrame2Text(): Promise<string> {
